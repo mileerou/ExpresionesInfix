@@ -1,42 +1,45 @@
-import java.util.ArrayList;
 import java.util.EmptyStackException;
 
 public class StackLista<T> extends AbstractStack<T> {
-    private final ArrayList<T> data;
+    private final ILista<T> data;
 
-    public StackLista() {
-        this.data = new ArrayList<>();
+    public StackLista(ILista<T> data) {
+        if (data == null) {
+            throw new IllegalArgumentException("La lista no puede ser nula");
+        }
+        this.data = data;
+        this.size = data.tamano();
     }
 
     @Override
     public void push(T value) {
-        data.add(value);
+        data.agregar(value);
+        size++;
     }
 
     @Override
     public T pop() {
-        if (data.isEmpty()) throw new EmptyStackException();
-        return data.remove(data.size() - 1);
+        if (isEmpty()) {
+            throw new EmptyStackException();
+        }
+        size--;
+        return data.quitarUltimo();
     }
 
     @Override
     public T peek() {
-        if (data.isEmpty()) throw new EmptyStackException();
-        return data.get(data.size() - 1);
-    }
-
-    @Override
-    public int size() {
-        return data.size();
-    }
-
-    @Override
-    public boolean isEmpty() {
-        return data.isEmpty();
+        if (isEmpty()) {
+            throw new EmptyStackException();
+        }
+        return data.obtenerUltimo();
     }
 
     @Override
     public void clear() {
-        data.clear();
+        while (!isEmpty()) {
+            data.quitarUltimo();
+            size--;
+        }
+        super.clear();
     }
 }

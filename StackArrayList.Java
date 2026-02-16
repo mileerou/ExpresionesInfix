@@ -11,32 +11,29 @@ public class StackArrayList<T> extends AbstractStack<T> {
     @Override
     public void push(T value) {
         data.add(value);
+        size++;
     }
 
     @Override
     public T pop() {
-        if (data.isEmpty()) throw new EmptyStackException();
-        return data.remove(data.size() - 1);
+        if (isEmpty()) {
+            throw new EmptyStackException();
+        }
+        size--;
+        return data.remove(size);
     }
 
     @Override
     public T peek() {
-        if (data.isEmpty()) throw new EmptyStackException();
-        return data.get(data.size() - 1);
-    }
-
-    @Override
-    public int size() {
-        return data.size();
-    }
-
-    @Override
-    public boolean isEmpty() {
-        return data.isEmpty();
+        if (isEmpty()) {
+            throw new EmptyStackException();
+        }
+        return data.get(size - 1);
     }
 
     @Override
     public void clear() {
         data.clear();
+        super.clear();
     }
 }
